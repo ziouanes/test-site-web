@@ -1,14 +1,24 @@
 body {
     font-family: monospace;
-    background-color: #000;
+    background: linear-gradient(to bottom, #000, #222); /* Gradient background */
     color: #fff;
     margin: 0;
     padding: 0;
     text-align: center;
+    animation: backgroundShift 10s linear infinite; /* Add animation */
+}
+
+@keyframes backgroundShift {
+    0% {
+        background-position: 0% 0%;
+    }
+    100% {
+        background-position: 100% 100%;
+    }
 }
 
 header {
-    background-color: #333;
+    background: linear-gradient(to right, #333, #555);
     padding: 20px;
     border-bottom: 5px solid #f0f; /* Neon Pink */
 }
@@ -17,24 +27,26 @@ h1 {
     font-size: 2.5em;
     margin-bottom: 10px;
     color: #f0f; /* Neon Pink */
-    text-shadow: 0 0 10px #f0f;
+    text-shadow: 0 0 10px #f0f, 0 0 20px #f0f; /* Stronger glow */
 }
 
 p {
     font-size: 1.2em;
     line-height: 1.6;
+    color: #eee; /* Slightly lighter text */
 }
 
 section {
     padding: 40px;
     margin: 20px;
-    background-color: #111;
+    background: rgba(34, 34, 34, 0.8); /* Semi-transparent background */
     border: 2px dashed #0ff; /* Neon Blue */
+    box-shadow: 0 0 15px #0ff; /* Add shadow */
 }
 
 h2 {
     color: #0ff; /* Neon Blue */
-    text-shadow: 0 0 10px #0ff;
+    text-shadow: 0 0 10px #0ff, 0 0 20px #0ff; /* Stronger glow */
     margin-bottom: 20px;
 }
 
@@ -42,10 +54,16 @@ h2 {
     margin-bottom: 30px;
     padding: 20px;
     border: 1px solid #fff;
+    background-color: #222;
+    transition: transform 0.3s ease-in-out; /* Add transition */
+}
+
+.project:hover {
+    transform: scale(1.05); /* Scale on hover */
 }
 
 footer {
-    background-color: #333;
+    background: linear-gradient(to left, #333, #555);
     padding: 10px;
     border-top: 5px solid #0f0; /* Neon Green */
     position: fixed;
